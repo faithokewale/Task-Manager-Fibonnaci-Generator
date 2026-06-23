@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Generator</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --danger: #ef4444;
+            --success-panel: rgba(16, 185, 129, 0.05);
+            --success-border: rgba(16, 185, 129, 0.3);
+            --success-text: #34d399;
+        }
+
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            margin: 0; 
+            padding: 40px 20px;
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            display: flex;
+            justify-content: center;
+        }
+
+        .container { 
+            width: 100%;
+            max-width: 650px; 
+            background: var(--card-bg); 
+            padding: 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        h2 { 
+            color: var(--text-main); 
+            margin: 0;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .nav-link { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--primary-hover); }
+
+        form { 
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input[type="text"] { 
+            padding: 14px 16px; 
+            background-color: #0f172a;
+            border: 1px solid var(--border); 
+            border-radius: 10px; 
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-main { 
+            background-color: var(--primary); 
+            color: white; 
+            padding: 14px 24px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 15px; 
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn-main:hover { background-color: var(--primary-hover); }
+
+        .error { 
+            color: var(--danger); 
+            font-weight: 600;
+            font-size: 14px;
+            margin: 10px 0 0 0;
+        }
+
+        .result-box { 
+            background-color: var(--success-panel); 
+            border: 1px solid var(--success-border);
+            padding: 24px; 
+            margin-top: 25px; 
+            border-radius: 12px; 
+            word-wrap: break-word; 
+        }
+        
+        .result-box h3 {
+            margin: 0 0 10px 0;
+            color: var(--success-text);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .result-box p {
+            margin: 0;
+            color: #a7f3d0;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h2>Fibonacci Generator</h2>
+            <a class="nav-link" href="{% url 'todo_list' %}">← Go to Task Manager</a>
+        </div>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <label for="num_terms">Number of Terms to Compute</label>
+            <input type="text" id="num_terms" name="num_terms" value="{{ num_terms|default:'' }}" placeholder="e.g., 15">
+            <button type="submit" class="btn-main">Generate Sequence</button>
+        </form>
+
+        {% if error_message %}
+            <p class="error">⚠ {{ error_message }}</p>
+        {% endif %}
+
+        {% if series %}
+            <div class="result-box">
+                <h3>Computed Sequence Pipeline:</h3>
+                <p>{{ series|join:", " }}</p>
+            </div>
+        {% endif %}
+
+        <div class="footer">
+            Designed & Developed by <span>Faith Okewale</span>
+        </div>
+    </div>
+</body>
+</html>
